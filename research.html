@@ -24,7 +24,7 @@
       <h2>Research</h2>
       <p class="subtitle">Instrumentation, Software, and Data Analysis for Cosmology</p>
       <nav class="subnav" aria-label="Research quick links" style="margin-top:0.6rem;text-align:center">
-        <a href="#time">TIME</a> <a href="#ccat">Prime-Cam</a>
+        <a href="#time">TIME</a> <a href="#ccat">Prime-Cam</a> <a href="#publications">Publications</a>
       </nav>
     </header>
 
@@ -39,12 +39,12 @@
       <div class="instrument-cards">
         <article class="instrument-card">
           <h4 id="time">TIME</h4>
-          <p>The Tomographic Ionized-carbon Mapping Experiment (TIME) is a spectroscopic survey instrument designed to observe large-scale structure and the epoch of reionization using [CII] line emission. I contribute to calibration, detector characterization, and data-processing pipeline development.</p>
+          <p>The Tomographic Ionized-carbon Mapping Experiment (TIME) is a spectroscopic survey instrument designed to observe large-scale structure and the epoch of reionization using [CII] line emission. I was on the lead deployment team at the ARO 12 m telescope (Kitt Peak), characterize the instrument's ³He sorption refrigerator, and work on detector readout and the data-processing pipeline.</p>
         </article>
 
         <article class="instrument-card">
           <h4 id="ccat">CCAT</h4>
-          <p>The CCAT-prime telescope is a large-aperture submillimeter observatory designed for cosmic microwave background and line-intensity mapping science. I work on software, instrumentation integration, and analysis tools for observations using microwave detectors (mKIDs).</p>
+          <p>The CCAT-prime telescope is a large-aperture submillimeter observatory designed for cosmic microwave background and line-intensity mapping science. I built <em>dewey</em>, which connects Prime-Cam's raw RFSoC MKID readout data to the collaboration's database and mapmaker, and work on receiver cooldowns and cryogenic hardware.</p>
         </article>
       </div>
     </section>
@@ -55,22 +55,40 @@
       <div class="detector-grid">
         <div class="detector-card">
           <h4>TES</h4>
-          <p>Transition-Edge Sensors are cryogenic bolometric detectors that operate at superconducting transition temperatures. I work with TES arrays for TIME, focusing on characterization and noise analysis using SQUIDS.</p>
+          <p>Transition-Edge Sensors are cryogenic bolometric detectors that operate at superconducting transition temperatures. I work with TES arrays for TIME, read out with time-division SQUID multiplexing, and study how stray resistance in the readout cables affects detector biasing.</p>
         </div>
 
         <div class="detector-card">
-          <h4>mKIDs</h4>
-          <p>Microwave Kinetic Inductance Detectors are resonator-based superconducting detectors used in CCAT's PrimeCam module. I work on mKID detector analysis and characterisation for large-format arrays.</p>
+          <h4>MKIDs</h4>
+          <p>Microwave Kinetic Inductance Detectors are resonator-based superconducting detectors used in CCAT's PrimeCam module. I work on MKID readout data and analysis for large-format arrays.</p>
         </div>
       </div>
     </section>
 
-    <section id="software" class="section-box reveal">
-      <h3>Software &amp; Data Analysis</h3>
+    <section id="cryogenics" class="section-box reveal">
+      <h3>Cryogenics &amp; Fabrication</h3>
       <ul>
-        <li>Building and maintaining a data-processing pipeline for TIME that does calibration, timestream processing, and generates quality flags.</li>
-        <li>Developing simulation tools and analysis code for TES and mKID detectors.</li>
-        <li>Creating software for detector characterization, noise analysis, and observing-mode optimization.</li>
+        <li><strong>Sub-Kelvin refrigerator characterization (TIME):</strong> heater run-out tests measured 4.4&ndash;4.6 J of intercooler cooling energy and a 30&ndash;40 &micro;W parasitic load, predicted hold time to within ~6 minutes, and traced the excess load to gas-gap heat-switch leakage.</li>
+        <li><strong>Superconducting readout cables (Caltech, summer 2026):</strong> refined the fabrication process (re-tinning, bond-pad tin stripping, inspection, epoxy mounting), cutting median series resistance from ~16 m&Omega; to 1.1&ndash;1.3 m&Omega; in a deployed module.</li>
+      </ul>
+    </section>
+
+    <section id="software" class="section-box reveal">
+      <h3>Software, ML &amp; Data Analysis</h3>
+      <ul>
+        <li><strong>Detector classification with ML:</strong> a 1D convolutional neural network classifies all 2,112 TES load curves of a measurement in under 0.5 s with 88% balanced accuracy, matching the agreement of a repeat human review.</li>
+        <li><strong>dewey:</strong> a Python pipeline (h5py, sotodlib, SQLite) that turns Prime-Cam's raw MKID I/Q data into calibrated, pointing-matched timestreams for mapmaking.</li>
+        <li>Data-processing and quality-flagging tools for the TIME pipeline.</li>
+      </ul>
+    </section>
+
+    <section id="publications" class="section-box reveal">
+      <h3>Publications &amp; Talks</h3>
+      <ul>
+        <li><strong>S. Prakash</strong> et al., &ldquo;Automated Transition-Edge Sensor Load-Curve Classification for the TIME Instrument Using a Convolutional Neural Network,&rdquo; <em>IEEE Trans. Appl. Supercond.</em> (ASC 2026), in revision.</li>
+        <li>B. J. Vaughan et al. (incl. S. Prakash), &ldquo;TIME Commissioning Observations: II. On-sky Characterization and the 2D Map Data Processing Pipeline,&rdquo; <a href="https://arxiv.org/abs/2607.01220" target="_blank" rel="noopener noreferrer">arXiv:2607.01220</a> (2026).</li>
+        <li>S. F. Yang et al. (incl. S. Prakash), &ldquo;TIME Commissioning Observations: I. Mapping Dust and Molecular Gas in the Sgr A Molecular Cloud Complex at the Galactic Center,&rdquo; <a href="https://arxiv.org/abs/2511.09473" target="_blank" rel="noopener noreferrer">arXiv:2511.09473</a> (2025).</li>
+        <li>Talk: &ldquo;Mitigating Stray Resistance in the TIME Detector Readout: From Fabrication to ML-Based Classification,&rdquo; Applied Superconductivity Conference (ASC 2026), Pittsburgh, PA.</li>
       </ul>
     </section>
 
@@ -92,7 +110,7 @@
   </div>
 
   <footer id="site-footer" class="site-footer">
-    © 2025 Shwetha Prakash – Built with HTML &amp; CSS
+    © 2026 Shwetha Prakash – Built with HTML &amp; CSS
   </footer>
 
   <script src="site.js" defer></script>
